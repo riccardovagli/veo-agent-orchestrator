@@ -1607,7 +1607,7 @@ async def start_omni_video_generation(
                         ensure_ascii=False,
                     )
 
-        if duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= 15)):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= 15)):
             return json.dumps(
                 {
                     "error":
@@ -1730,7 +1730,7 @@ async def start_omni_video_generation_from_references(
                 "error": "resolution must be one of: 360p, 720p, 1080p, 4k"
             }, ensure_ascii=False)
 
-        if duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= 15)):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= 15)):
             return json.dumps({
                 "error": "Invalid OMNI duration"
             }, ensure_ascii=False)
@@ -2009,7 +2009,7 @@ async def start_omni_video_generation_from_frames(
                 ensure_ascii=False,
             )
 
-        if duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_node_id else 15))):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_node_id else 15))):
             return json.dumps(
                 {
                     "error":
@@ -2219,7 +2219,7 @@ async def start_omni_video_generation_from_frames_and_references(
     video_model: str = "omni",
     variant: str | None = None,
 ) -> str:
-    """Set video_model="magi-2" when the user requests MAGI-2.
+    """Set video_model="wan-3.0" for Wan 3.0 or "magi-2" for MAGI-2.
 Generate OMNI video from a first frame and reference images.
     Last frame is optional: supply both last_frame_node_id and last_frame_asset_index, or neither.
     At most 10 images total: first + up to 9 references; first + last + up to 8 references.
@@ -2277,7 +2277,7 @@ Generate OMNI video from a first frame and reference images.
                 ensure_ascii=False,
             )
 
-        if duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_node_id else 15))):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_node_id else 15))):
             return json.dumps(
                 {
                     "error":
@@ -3348,7 +3348,7 @@ async def start_omni_video_generation_from_selected_assets(
     duration: int | None = None,
     video_model: str = "omni",
 ) -> str:
-    """Set video_model="magi-2" when the user requests MAGI-2.
+    """Set video_model="wan-3.0" for Wan 3.0 or "magi-2" for MAGI-2.
 Start one NEW OMNI clip from verified chat attachments, using their asset_id and explicit role.
     Copy IDs from this turn's verified selected assets, never invent node IDs or reinterpret mention text.
     first_frame_asset_id is the selected first frame; last is optional and requires first.
@@ -3372,7 +3372,7 @@ Start one NEW OMNI clip from verified chat attachments, using their asset_id and
     if last_frame_asset_id and not first_frame_asset_id:
         return json.dumps({"error":"L’ultimo frame richiede un primo frame."}, ensure_ascii=False)
     if (aspect_ratio not in ("16:9", "9:16") or resolution not in ("360p", "720p", "1080p", "4k")
-            or (duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_asset_id else 15))))):
+            or (duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_asset_id else 15))))):
         return json.dumps({"error":"Parametri OMNI non validi."}, ensure_ascii=False)
     payload = {"project_id":project_id, "prompt":instruction.strip(), "source":"agent",
                "aspect_ratio":aspect_ratio, "resolution":resolution, "scene_order":scene_order,

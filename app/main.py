@@ -1520,6 +1520,7 @@ async def start_omni_video_generation(
     aspect_ratio: str = "16:9",
     resolution: str = "1080p",
     duration: int | None = None,
+    video_model: str = "omni",
     variant: str | None = None,
 ) -> str:
     '\n    Start an OMNI text-to-video generation for an existing scene node.\n\n    This tool starts the real backend generation immediately.\n\n    Use this tool when:\n    - the user wants to generate a video without first/last frames;\n    - the user does not want to use reference images;\n    - the scene should be generated from the textual video instruction only.\n\n    Do NOT use this tool for:\n    - reference-image video generation;\n    - first-frame generation;\n    - first-and-last-frame generation;\n    - extending an existing video.\n    \nFor OMNI, omit duration unless the user explicitly requested seconds. None leaves duration unspecified; the backend validates explicit duration against the configured OMNI model. Do not invent a duration in instruction when duration is omitted.'
@@ -1606,7 +1607,7 @@ async def start_omni_video_generation(
                         ensure_ascii=False,
                     )
 
-        if duration is not None and (type(duration) is not int or duration < 3 or duration > 15):
+        if duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= 15)):
             return json.dumps(
                 {
                     "error":
@@ -1621,6 +1622,7 @@ async def start_omni_video_generation(
             "aspect_ratio": aspect_ratio,
             "resolution": resolution,
             **({"duration": duration} if duration is not None else {}),
+            **({"video_model": video_model} if video_model != "omni" else {}),
             "scene_order": scene_order,
             "node_id": scene_node_id,
             "source": "agent",
@@ -1690,6 +1692,7 @@ async def start_omni_video_generation_from_references(
     aspect_ratio: str = "16:9",
     resolution: str = "1080p",
     duration: int | None = None,
+    video_model: str = "omni",
     variant: str | None = None,
 ) -> str:
     'For OMNI, omit duration unless the user explicitly requested seconds. None leaves duration unspecified; the backend validates explicit duration against the configured OMNI model. Do not invent a duration in instruction when duration is omitted.'
@@ -1727,7 +1730,7 @@ async def start_omni_video_generation_from_references(
                 "error": "resolution must be one of: 360p, 720p, 1080p, 4k"
             }, ensure_ascii=False)
 
-        if duration is not None and (type(duration) is not int or duration < 3 or duration > 15):
+        if duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= 15)):
             return json.dumps({
                 "error": "Invalid OMNI duration"
             }, ensure_ascii=False)
@@ -1867,6 +1870,7 @@ async def start_omni_video_generation_from_references(
                 "aspect_ratio": aspect_ratio,
                 "resolution": resolution,
                 **({"duration": duration} if duration is not None else {}),
+                **({"video_model": video_model} if video_model != "omni" else {}),
                 "scene_order": scene_order,
                 "source": "agent",
                 "node_id": scene_node_id,
@@ -1918,6 +1922,7 @@ async def start_omni_video_generation_from_frames(
     aspect_ratio: str = "16:9",
     resolution: str = "1080p",
     duration: int | None = None,
+    video_model: str = "omni",
     variant: str | None = None,
 ) -> str:
     '\n    Start an OMNI image-to-video generation.\n\n    This tool starts the real backend generation immediately.\n\n    Use this tool when:\n    - the user wants to generate a video from an existing first frame;\n    - optionally, the user also specifies an existing last frame.\n\n    Do NOT use this tool for:\n    - text-only video generation;\n    - reference-image video generation;\n    - extending an existing video.\n\n    The first frame is mandatory.\n    The last frame is optional.\n    If a last frame is used, both node id and asset index are required.\n    \nFor OMNI, omit duration unless the user explicitly requested seconds. None leaves duration unspecified; the backend validates explicit duration against the configured OMNI model. Do not invent a duration in instruction when duration is omitted.'
@@ -2004,7 +2009,7 @@ async def start_omni_video_generation_from_frames(
                 ensure_ascii=False,
             )
 
-        if duration is not None and (type(duration) is not int or duration < 3 or duration > (10 if last_frame_node_id else 15)):
+        if duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_node_id else 15))):
             return json.dumps(
                 {
                     "error":
@@ -2116,6 +2121,7 @@ async def start_omni_video_generation_from_frames(
             "aspect_ratio": aspect_ratio,
             "resolution": resolution,
             **({"duration": duration} if duration is not None else {}),
+            **({"video_model": video_model} if video_model != "omni" else {}),
             "scene_order": scene_order,
             "node_id": scene_node_id,
             "source": "agent",
@@ -2210,9 +2216,11 @@ async def start_omni_video_generation_from_frames_and_references(
     aspect_ratio: str = "16:9",
     resolution: str = "1080p",
     duration: int | None = None,
+    video_model: str = "omni",
     variant: str | None = None,
 ) -> str:
-    """Generate OMNI video from a first frame and reference images.
+    """Set video_model="magi-2" when the user requests MAGI-2.
+Generate OMNI video from a first frame and reference images.
     Last frame is optional: supply both last_frame_node_id and last_frame_asset_index, or neither.
     At most 10 images total: first + up to 9 references; first + last + up to 8 references.
     Omit duration unless the user explicitly requested seconds.
@@ -2269,7 +2277,7 @@ async def start_omni_video_generation_from_frames_and_references(
                 ensure_ascii=False,
             )
 
-        if duration is not None and (type(duration) is not int or duration < 3 or duration > (10 if last_frame_node_id else 15)):
+        if duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_node_id else 15))):
             return json.dumps(
                 {
                     "error":
@@ -2455,6 +2463,7 @@ async def start_omni_video_generation_from_frames_and_references(
             "aspect_ratio": aspect_ratio,
             "resolution": resolution,
             **({"duration": duration} if duration is not None else {}),
+            **({"video_model": video_model} if video_model != "omni" else {}),
             "scene_order": scene_order,
             "node_id": scene_node_id,
             "source": "agent",
@@ -3337,8 +3346,10 @@ async def start_omni_video_generation_from_selected_assets(
     scene_node_id: str | None = None, scene_order: int = 0,
     aspect_ratio: str = "16:9", resolution: str = "1080p",
     duration: int | None = None,
+    video_model: str = "omni",
 ) -> str:
-    """Start one NEW OMNI clip from verified chat attachments, using their asset_id and explicit role.
+    """Set video_model="magi-2" when the user requests MAGI-2.
+Start one NEW OMNI clip from verified chat attachments, using their asset_id and explicit role.
     Copy IDs from this turn's verified selected assets, never invent node IDs or reinterpret mention text.
     first_frame_asset_id is the selected first frame; last is optional and requires first.
     reference_asset_ids contains only reference-role attachments. At most 10 total images.
@@ -3361,11 +3372,13 @@ async def start_omni_video_generation_from_selected_assets(
     if last_frame_asset_id and not first_frame_asset_id:
         return json.dumps({"error":"L’ultimo frame richiede un primo frame."}, ensure_ascii=False)
     if (aspect_ratio not in ("16:9", "9:16") or resolution not in ("360p", "720p", "1080p", "4k")
-            or (duration is not None and (type(duration) is not int or not 3 <= duration <= (10 if last_frame_asset_id else 15)))):
+            or (duration is not None and (type(duration) is not int or not (4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_asset_id else 15))))):
         return json.dumps({"error":"Parametri OMNI non validi."}, ensure_ascii=False)
     payload = {"project_id":project_id, "prompt":instruction.strip(), "source":"agent",
                "aspect_ratio":aspect_ratio, "resolution":resolution, "scene_order":scene_order,
                "node_id":scene_node_id}
+    if video_model != "omni":
+        payload['video_model'] = video_model
     if duration is not None:
         payload['duration'] = duration
     if first_frame_asset_id:

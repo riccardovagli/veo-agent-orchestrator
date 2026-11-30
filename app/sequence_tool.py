@@ -189,11 +189,16 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             aspect_ratio:str='',segment_durations:list[int | None] | None=None,
             open_ending:bool=False,scene_clips:list[SceneClip] | None=None,
             total_duration:int | None=None,
-            h3_lite_source_job_id:str | None=None) -> str:
+            h3_lite_source_job_id:str | None=None,
+            video_model:Literal["omni", "magi-2"] | None=None) -> str:
         """Produce one final video from 1–13 scene clips, or 2–13 ordered-frame clips. Counts as one video job.
         For a continuous plan, supply ordered frame_asset_ids and segment_instructions.
         With open_ending=True add a final prompt for the last frame with a free ending.
-        Legacy clip durations are 3–10 seconds or None (automatic).
+        Set video_model="magi-2" for a continuous ordered-frame MAGI-2 plan
+        (4–30 seconds per clip, defaults to 5). In a scene or a standalone
+        one-clip scene, set scene_clips[].video_model="magi-2" for each intended clip.
+        It accepts text alone, first/optional last frame, or reference images.
+        Legacy OMNI clip durations are 3–10 seconds or None (automatic).
         To rerender a saved scene with H3 Lite, supply h3_lite_source_job_id,
         resolution and aspect_ratio. The saved clip joins are preserved.
         For a scene, supply scene_clips and total_duration in seconds. Each clip has
@@ -228,6 +233,8 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                 'error': ('Hai richiesto MiniMax H3 Lite. Imposta video_model=minimax-h3-lite '
                           'nelle scene_clips interessate e verifica che il modello sia disponibile.'),
             }, ensure_ascii=False)
+        if scene_clips is not None and video_model is not None:
+            return json.dumps({'error':'Imposta il modello dentro ogni clip della scena.'})
         if scene_clips is not None:
             if frame_asset_ids or segment_instructions or segment_durations or open_ending:
                 return json.dumps({'error':'Per la scena specifica gli input dentro ciascuna clip.'})
@@ -247,7 +254,7 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                     problem = f'Clip {number}: manca il primo frame per usare l’ultimo frame.'
                 elif first and refs and clip.get('video_model') != 'minimax-h3-lite':
                     problem = f'Clip {number}: scegli tra riferimenti e modalità con frame.'
-                elif not first and not refs:
+                elif not first and not refs and clip.get('video_model') != 'magi-2':
                     problem = f'Clip {number}: mancano riferimenti o primo frame.'
                 elif clip.get('join') == 'continuous' and (
                     index == 0 or not first or first != scene_clips[index - 1].get('last_frame_asset_id')
@@ -284,10 +291,11 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                     or (segment_durations is not None and len(segment_durations)!=len(segment_instructions))):
                 return json.dumps({'error':'Piano non valido: servono da 2 a 13 clip, una per coppia più il finale libero se richiesto.'})
             durations=segment_durations if segment_durations is not None else [None]*len(segment_instructions)
-            if any(d is not None and (type(d) is not int or not 3<=d<=10) for d in durations):
-                return json.dumps({'error':'Ogni clip con primo e ultimo frame dura 3–10 secondi.'})
+            minimum, maximum = (4, 30) if video_model == 'magi-2' else (3, 10)
+            if any(d is not None and (type(d) is not int or not minimum <= d <= maximum) for d in durations):
+                return json.dumps({'error':f'Ogni clip deve durare {minimum}–{maximum} secondi.'})
             payload={'project_id':project_id,'request_id':request_id,'original_instruction':original_instruction,
-                     'frame_asset_ids':frame_asset_ids,'segments':[{'instruction':s,'duration':d}
+                     'frame_asset_ids':frame_asset_ids,'segments':[{'instruction':s,'duration':d, **({'video_model':video_model} if video_model == 'magi-2' else {})}
                          for s,d in zip(segment_instructions,durations)],
                      'resolution':resolution,'aspect_ratio':aspect_ratio}
             if open_ending:

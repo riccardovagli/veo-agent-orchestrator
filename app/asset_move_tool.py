@@ -8,7 +8,8 @@ def register_asset_move_tool(mcp,call_backend,validate_graph_request):
     async def move_project_asset(project_id:str,user_id:str,project_context_token:str,
                                  asset_id:str,target_node_id:str,expected_revision:str,request_id:str)->dict:
         """Move ONE existing image to another existing Asset node in the SAME project.
-        Only on explicit user instruction. Read graph_revision first. Preserve UUID,
+        To save a pasted chat image as an asset, use its verified asset_id
+        and the chosen existing Asset node. Only on explicit user instruction. Read graph_revision first. Preserve UUID,
         original, thumbnail and provenance. Backend assigns a collision-free index.
         Never use a narrative patch to move an image. Active image jobs block moves.
         """

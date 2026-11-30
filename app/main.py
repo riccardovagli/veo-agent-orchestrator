@@ -702,9 +702,13 @@ async def prepare_visual_asset_generation(
     model_version: str = "2.1", request_id: str | None = None,
     image_size: Literal["2K", "4K"] | None = None,
     image_model: Literal["seedream-5.5"] | None = None,
+    reference_asset_id: str | None = None,
 ) -> dict:
     """Start a real Nano Banana 2.1 image job, then respond to the user.
 
+    For a new asset or character sheet based on one pasted image, pass its
+    verified ID as reference_asset_id. The result belongs to node_id.
+    The input image stays in the conversation.
     The backend handles generation. Do not wait, poll, or generate again in the
     frontend. Preserve request_id on retries when it is available. Completion
     is notified through SSE. model_version is retained only for compatibility.
@@ -717,6 +721,7 @@ async def prepare_visual_asset_generation(
         image_prompt, aspect_ratio, model_version, request_id,
         image_size=image_size,
         image_model=image_model,
+        reference_asset_id=reference_asset_id,
     )
 
 

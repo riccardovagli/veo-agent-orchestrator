@@ -1,3 +1,5 @@
+# framebutcher: native-video-resolution-v1
+from app.video_resolution import resolve_resolution
 from app.project_access import require_signed_project
 from fastapi import HTTPException
 from app.frame_extraction_tool import start_frame_extraction
@@ -1523,12 +1525,16 @@ async def start_omni_video_generation(
     instruction: str,
     scene_order: int,
     aspect_ratio: str = "16:9",
-    resolution: str = "1080p",
+    resolution: str = "auto",
     duration: int | None = None,
     video_model: str = "omni",
     variant: str | None = None,
 ) -> str:
     '\n    Start an OMNI text-to-video generation for an existing scene node.\n\n    This tool starts the real backend generation immediately.\n\n    Use this tool when:\n    - the user wants to generate a video without first/last frames;\n    - the user does not want to use reference images;\n    - the scene should be generated from the textual video instruction only.\n\n    Do NOT use this tool for:\n    - reference-image video generation;\n    - first-frame generation;\n    - first-and-last-frame generation;\n    - extending an existing video.\n    \nFor OMNI, omit duration unless the user explicitly requested seconds. None leaves duration unspecified; the backend validates explicit duration against the configured OMNI model. Do not invent a duration in instruction when duration is omitted.'
+    try:
+        resolve_resolution(video_model, resolution)
+    except ValueError as error:
+        return json.dumps({"error": str(error), "submitted": False}, ensure_ascii=False)
     access_error = validate_graph_request(project_id, user_id, project_context_token)
     if access_error:
         return {'error': access_error}
@@ -1597,22 +1603,8 @@ async def start_omni_video_generation(
                 ensure_ascii=False,
             )
 
-        if resolution not in [
-                    "360p",
-                    "720p",
-                    "1080p",
-                    "4k",
-                ]:
-                    return json.dumps(
-                        {
-                            "error":
-                                "resolution must be one of: "
-                                "360p, 720p, 1080p, 4k"
-                        },
-                        ensure_ascii=False,
-                    )
 
-        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= 15)):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= 15)):
             return json.dumps(
                 {
                     "error":
@@ -1695,12 +1687,16 @@ async def start_omni_video_generation_from_references(
     reference_node_ids: list[str],
     reference_asset_indexes: list[int],
     aspect_ratio: str = "16:9",
-    resolution: str = "1080p",
+    resolution: str = "auto",
     duration: int | None = None,
     video_model: str = "omni",
     variant: str | None = None,
 ) -> str:
     'For OMNI, omit duration unless the user explicitly requested seconds. None leaves duration unspecified; the backend validates explicit duration against the configured OMNI model. Do not invent a duration in instruction when duration is omitted.'
+    try:
+        resolve_resolution(video_model, resolution)
+    except ValueError as error:
+        return json.dumps({"error": str(error), "submitted": False}, ensure_ascii=False)
     access_error = validate_graph_request(project_id, user_id, project_context_token)
     if access_error:
         return {'error': access_error}
@@ -1725,17 +1721,8 @@ async def start_omni_video_generation_from_references(
                 "error": "aspect_ratio must be '16:9' or '9:16'"
             }, ensure_ascii=False)
 
-        if resolution not in [
-            "360p",
-            "720p",
-            "1080p",
-            "4k",
-        ]:
-            return json.dumps({
-                "error": "resolution must be one of: 360p, 720p, 1080p, 4k"
-            }, ensure_ascii=False)
 
-        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= 15)):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= 15)):
             return json.dumps({
                 "error": "Invalid OMNI duration"
             }, ensure_ascii=False)
@@ -1925,12 +1912,16 @@ async def start_omni_video_generation_from_frames(
     last_frame_asset_index: int | None = None,
 
     aspect_ratio: str = "16:9",
-    resolution: str = "1080p",
+    resolution: str = "auto",
     duration: int | None = None,
     video_model: str = "omni",
     variant: str | None = None,
 ) -> str:
     '\n    Start an OMNI image-to-video generation.\n\n    This tool starts the real backend generation immediately.\n\n    Use this tool when:\n    - the user wants to generate a video from an existing first frame;\n    - optionally, the user also specifies an existing last frame.\n\n    Do NOT use this tool for:\n    - text-only video generation;\n    - reference-image video generation;\n    - extending an existing video.\n\n    The first frame is mandatory.\n    The last frame is optional.\n    If a last frame is used, both node id and asset index are required.\n    \nFor OMNI, omit duration unless the user explicitly requested seconds. None leaves duration unspecified; the backend validates explicit duration against the configured OMNI model. Do not invent a duration in instruction when duration is omitted.'
+    try:
+        resolve_resolution(video_model, resolution)
+    except ValueError as error:
+        return json.dumps({"error": str(error), "submitted": False}, ensure_ascii=False)
     access_error = validate_graph_request(project_id, user_id, project_context_token)
     if access_error:
         return {'error': access_error}
@@ -1999,22 +1990,8 @@ async def start_omni_video_generation_from_frames(
                 ensure_ascii=False,
             )
 
-        if resolution not in [
-            "360p",
-            "720p",
-            "1080p",
-            "4k",
-        ]:
-            return json.dumps(
-                {
-                    "error":
-                        "resolution must be one of: "
-                        "360p, 720p, 1080p, 4k"
-                },
-                ensure_ascii=False,
-            )
 
-        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_node_id else 15))):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= (10 if last_frame_node_id else 15))):
             return json.dumps(
                 {
                     "error":
@@ -2219,7 +2196,7 @@ async def start_omni_video_generation_from_frames_and_references(
     last_frame_node_id: str | None = None,
     last_frame_asset_index: int | None = None,
     aspect_ratio: str = "16:9",
-    resolution: str = "1080p",
+    resolution: str = "auto",
     duration: int | None = None,
     video_model: str = "omni",
     variant: str | None = None,
@@ -2231,6 +2208,10 @@ Generate OMNI video from a first frame and reference images.
     Omit duration unless the user explicitly requested seconds.
     Never invent a final frame or numeric duration.
     """
+    try:
+        resolve_resolution(video_model, resolution)
+    except ValueError as error:
+        return json.dumps({"error": str(error), "submitted": False}, ensure_ascii=False)
     access_error = validate_graph_request(project_id, user_id, project_context_token)
     if access_error:
         return {'error': access_error}
@@ -2267,22 +2248,8 @@ Generate OMNI video from a first frame and reference images.
                 ensure_ascii=False,
             )
 
-        if resolution not in [
-            "360p",
-            "720p",
-            "1080p",
-            "4k",
-        ]:
-            return json.dumps(
-                {
-                    "error":
-                        "resolution must be one of: "
-                        "360p, 720p, 1080p, 4k"
-                },
-                ensure_ascii=False,
-            )
 
-        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_node_id else 15))):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= (10 if last_frame_node_id else 15))):
             return json.dumps(
                 {
                     "error":
@@ -3349,7 +3316,7 @@ async def start_omni_video_generation_from_selected_assets(
     first_frame_asset_id: str | None = None,
     last_frame_asset_id: str | None = None,
     scene_node_id: str | None = None, scene_order: int = 0,
-    aspect_ratio: str = "16:9", resolution: str = "1080p",
+    aspect_ratio: str = "16:9", resolution: str = "auto",
     duration: int | None = None,
     video_model: str = "omni",
 ) -> str:
@@ -3362,6 +3329,10 @@ Start one NEW OMNI clip from verified chat attachments, using their asset_id and
     Supports images without graph nodes. Leave duration absent unless the user explicitly asks seconds.
     Return after acceptance; delivery uses existing SSE. Never poll or repeat an uncertain submission.
     """
+    try:
+        resolve_resolution(video_model, resolution)
+    except ValueError as error:
+        return json.dumps({"error": str(error), "submitted": False}, ensure_ascii=False)
     error = validate_graph_request(project_id, user_id, project_context_token)
     if error:
         return json.dumps({"error":str(error)}, ensure_ascii=False)
@@ -3376,9 +3347,9 @@ Start one NEW OMNI clip from verified chat attachments, using their asset_id and
         return json.dumps({"error":"Seleziona da 1 a 10 immagini valide, senza riferimenti duplicati."}, ensure_ascii=False)
     if last_frame_asset_id and not first_frame_asset_id:
         return json.dumps({"error":"L’ultimo frame richiede un primo frame."}, ensure_ascii=False)
-    if (aspect_ratio not in ("16:9", "9:16") or resolution not in ("360p", "720p", "1080p", "4k")
-            or (duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 3 <= duration <= (10 if last_frame_asset_id else 15))))):
-        return json.dumps({"error":"Parametri OMNI non validi."}, ensure_ascii=False)
+    if (aspect_ratio not in ("16:9", "9:16") 
+            or (duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= (10 if last_frame_asset_id else 15))))):
+        return json.dumps({"error":"Formato o durata non validi per il modello scelto."}, ensure_ascii=False)
     payload = {"project_id":project_id, "prompt":instruction.strip(), "source":"agent",
                "aspect_ratio":aspect_ratio, "resolution":resolution, "scene_order":scene_order,
                "node_id":scene_node_id}

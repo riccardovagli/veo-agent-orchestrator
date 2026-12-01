@@ -1,3 +1,5 @@
+# framebutcher: native-video-resolution-v1
+from app.video_resolution import resolve_resolution
 """One complete sequence plan per submission; no generation or waiting in MCP."""
 import json
 import re
@@ -23,6 +25,7 @@ def explicitly_requests_h3_lite(instruction):
 
 
 class SceneClip(TypedDict, total=False):
+    render_resolution: str
     video_model: str
     instruction: str
     duration: int
@@ -185,7 +188,7 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
     @mcp.tool()
     async def start_omni_sequence(project_id:str,user_id:str,project_context_token:str,
             request_id:str,original_instruction:str,frame_asset_ids:list[str] | None=None,
-            segment_instructions:list[str] | None=None,resolution:str='',
+            segment_instructions:list[str] | None=None,resolution:str='auto',
             aspect_ratio:str='',segment_durations:list[int | None] | None=None,
             open_ending:bool=False,scene_clips:list[SceneClip] | None=None,
             total_duration:int | None=None,
@@ -224,7 +227,8 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             clips = saved.get('scene_clips')
             if not clips:
                 return json.dumps({'error':'Il job sorgente non contiene un piano scene_clips.'})
-            scene_clips = [{**clip, 'video_model':'minimax-h3-lite'} for clip in clips]
+            scene_clips = [{**{key: value for key, value in clip.items() if key != 'render_resolution'},
+                            'video_model':'minimax-h3-lite'} for clip in clips]
             total_duration = sum(clip['duration'] for clip in scene_clips)
         if not resolution or not aspect_ratio:
             return json.dumps({'error':'Indica risoluzione e formato del progetto.'})
@@ -303,6 +307,11 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             if open_ending:
                 payload['open_ending'] = True
         try:
+            for clip in payload['segments']:
+                resolve_resolution(clip.get('video_model') or 'omni', clip.get('render_resolution') or resolution)
+        except ValueError as error:
+            return json.dumps({'error':str(error), 'submitted':False}, ensure_ascii=False)
+        try:
             result=call_backend_agent_endpoint('/agent/create-sequence',payload,
                 user_id=user_id,project_context_token=project_context_token)
             if not result.get('jobId'):
@@ -313,6 +322,7 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             return json.dumps({'action':'omni_video_started','generation_type':('scene' if result.get('scene') else 'sequence'),
                 'job_id':result['jobId'],'node_id':result.get('nodeId'),
                 'status':result.get('status','PROCESSING'),'scene':bool(result.get('scene')),
+                'resolution':result.get('resolution'),
                 'message':('Scena avviata. Le clip saranno montate in un unico video.' if scene_clips is not None
                            else 'Piano sequenza avviato. Le clip saranno unite in un unico video.')},ensure_ascii=False)
         except Exception as error:

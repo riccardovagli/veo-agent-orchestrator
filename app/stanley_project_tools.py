@@ -30,7 +30,7 @@ def validate_patch(node_id, node_type, content, depends_on, nodes):
         raise ValueError('Dipendenza circolare')
 
 
-def register_stanley_tools(mcp, get_db, validate_graph_request):
+def register_stanley_tools(mcp, get_db, validate_graph_request, call_backend):
     @mcp.tool()
     async def read_stanley_project(project_id: str, user_id: str, project_context_token: str,
                                    node_ids: list[str] | None = None, query: str = '',
@@ -57,11 +57,11 @@ def register_stanley_tools(mcp, get_db, validate_graph_request):
             parsed = re.search(r'(?:\s|·)+(?:asset\s+|#)(\d+)\s*$', label, re.I)
             if parsed:
                 requested_index = int(parsed.group(1))
-                label = label[:parsed.start()].strip().split(' · ', 1)[0]
+                label = label[:parsed.start()].strip().split(' · ', 1)[0].split(' · ', 1)[0]
             needle = normalize(label)
             matches = [(key, node) for key, node in sorted(nodes.items())
                        if (not node_ids or key in node_ids)
-                       and (not needle or needle in normalize(key+' '+str(node.get('display_name') or '')+' '+str(node.get('content', ''))))]
+                       and (not needle or needle in normalize(key+' '+str(node.get('display_name') or '')+' '+str(node.get('content', ''))+' '+' '.join(str(asset.get('display_name') or '') for asset in node.get('generated_assets') or [] if isinstance(asset, dict))))]
             selected = matches[offset:offset+limit]
             fields = ('type', 'display_name', 'content', 'status', 'depends_on', 'generated_assets',
                       'generated_videos', 'video_jobs', 'video_job_id', 'last_video_job_id',
@@ -91,11 +91,14 @@ def register_stanley_tools(mcp, get_db, validate_graph_request):
                             index = int(asset.get('asset_index', position))
                         except (TypeError, ValueError):
                             continue
+                        node_text = normalize(key+' '+str(node.get('display_name') or '')+' '+str(node.get('content', '')))
+                        if needle and needle not in node_text and needle not in normalize(asset.get('display_name') or ''):
+                            continue
                         if requested_index is not None and index != requested_index:
                             continue
                         asset_matches.append({'asset_id':asset['asset_id'], 'node_id':key,
                             'asset_index':index, 'asset_type':asset.get('asset_type'),
-                            'mention':f"{node.get('display_name') or key} · {asset.get('asset_type') or node.get('asset_type') or node.get('type')} · #{index}"})
+                            'mention':f"{asset.get('display_name') or node.get('display_name') or key} · {asset.get('asset_type') or node.get('asset_type') or node.get('type')} · #{index}"})
             return {'nodes':result, 'asset_matches':asset_matches[:40],
                     'asset_matches_truncated':len(asset_matches)>40, 'total_matches':len(matches),
                     'next_offset':offset+limit if offset+limit < len(matches) else None,
@@ -179,3 +182,21 @@ def register_stanley_tools(mcp, get_db, validate_graph_request):
             except ValueError as exc:
                 return {'error':str(exc)}
         return await asyncio.to_thread(write)
+
+    @mcp.tool()
+    async def rename_project_image(project_id: str, user_id: str, project_context_token: str,
+                                   asset_id: str, display_name: str) -> dict:
+        """Rename exactly one image selected by its verified asset ID on explicit user request."""
+        from app.backend_errors import BackendAgentError
+
+        error = await asyncio.to_thread(validate_graph_request, project_id, user_id, project_context_token)
+        if error:
+            return {'error': str(error)}
+        try:
+            return await asyncio.to_thread(call_backend, '/agent/rename-image', {
+                'project_id': project_id, 'user_id': user_id,
+                'project_context_token': project_context_token,
+                'asset_id': asset_id, 'display_name': display_name,
+            }, user_id=user_id, project_context_token=project_context_token)
+        except BackendAgentError as error:
+            return error.result()

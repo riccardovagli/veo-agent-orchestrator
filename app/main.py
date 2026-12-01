@@ -3415,7 +3415,7 @@ Start one NEW OMNI clip from verified chat attachments, using their asset_id and
 
 # Targeted, revision-checked project tools for the separate Stanley agent.
 from app.stanley_project_tools import register_stanley_tools
-register_stanley_tools(mcp, get_db, validate_graph_request)
+register_stanley_tools(mcp, get_db, validate_graph_request, call_backend_agent_endpoint)
 
 
 @mcp.tool()

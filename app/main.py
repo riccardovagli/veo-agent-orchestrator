@@ -105,7 +105,7 @@ def call_backend_agent_endpoint(endpoint: str, payload: dict, *, user_id: str, p
         "X-FrameButcher-Internal-Token": BACKEND_INTERNAL_TOKEN,
         "X-FrameButcher-User-Id": user_id,
         "X-FrameButcher-Project-Context": project_context_token,
-    }, endpoint)
+    }, endpoint, timeout=40 if endpoint == "/agent/project-speech" else 20)
 
 
 
@@ -3415,3 +3415,7 @@ register_sequence_tool(mcp, validate_graph_request, call_backend_agent_endpoint)
 from app.asset_move_tool import register_asset_move_tool
 register_asset_move_tool(mcp, call_backend_agent_endpoint, validate_graph_request)
 
+from app.speech_tool import register_speech_tool
+register_speech_tool(mcp, call_backend_agent_endpoint)
+
+# framebutcher: project-speech-v2

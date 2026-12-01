@@ -25,9 +25,9 @@ class BackendAgentError(RuntimeError):
                 'uncertain':self.uncertain, 'retryable':False}
 
 
-def post_backend(url, payload, headers, endpoint):
+def post_backend(url, payload, headers, endpoint, *, timeout=20):
     try:
-        response = requests.post(url, json=payload, headers=headers, timeout=20)
+        response = requests.post(url, json=payload, headers=headers, timeout=timeout)
     except requests.RequestException as error:
         logger.warning('backend_agent_transport endpoint=%s error_type=%s', endpoint, type(error).__name__)
         raise BackendAgentError('BACKEND_OUTCOME_UNKNOWN',
@@ -51,3 +51,5 @@ def post_backend(url, payload, headers, endpoint):
     except ValueError as error:
         raise BackendAgentError('BACKEND_INVALID_RECEIPT',
             'Il backend ha risposto senza una conferma valida. Verificare il job prima di riprovare.', True) from error
+
+# framebutcher: project-speech-v2

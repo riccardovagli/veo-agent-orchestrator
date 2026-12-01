@@ -26,6 +26,7 @@ def explicitly_requests_h3_lite(instruction):
 
 
 class SceneClip(TypedDict, total=False):
+    reference_audio_ids: list[str]
     render_resolution: str
     video_model: str
     instruction: str
@@ -330,3 +331,5 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             from app.backend_errors import BackendAgentError
             if isinstance(error,BackendAgentError):return json.dumps(error.result(),ensure_ascii=False)
             return json.dumps({'error':'Esito avvio piano sequenza non confermato. Non ripetere.', 'uncertain':True})
+
+# framebutcher: project-speech-v2

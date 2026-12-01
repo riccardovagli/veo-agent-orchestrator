@@ -54,16 +54,16 @@ def register_stanley_tools(mcp, get_db, validate_graph_request):
                 return ' '.join(re.sub(r'[_\-·]+', ' ', value).split())
             requested_index = None
             label = query.strip()
-            parsed = re.search(r'(?:\s|·)+asset\s+(\d+)\s*$', label, re.I)
+            parsed = re.search(r'(?:\s|·)+(?:asset\s+|#)(\d+)\s*$', label, re.I)
             if parsed:
                 requested_index = int(parsed.group(1))
-                label = label[:parsed.start()].strip()
+                label = label[:parsed.start()].strip().split(' · ', 1)[0]
             needle = normalize(label)
             matches = [(key, node) for key, node in sorted(nodes.items())
                        if (not node_ids or key in node_ids)
-                       and (not needle or needle in normalize(key+' '+str(node.get('content', ''))))]
+                       and (not needle or needle in normalize(key+' '+str(node.get('display_name') or '')+' '+str(node.get('content', ''))))]
             selected = matches[offset:offset+limit]
-            fields = ('type', 'content', 'status', 'depends_on', 'generated_assets',
+            fields = ('type', 'display_name', 'content', 'status', 'depends_on', 'generated_assets',
                       'generated_videos', 'video_jobs', 'video_job_id', 'last_video_job_id',
                       'scene_order', 'production_status')
             def clean(value):
@@ -95,7 +95,7 @@ def register_stanley_tools(mcp, get_db, validate_graph_request):
                             continue
                         asset_matches.append({'asset_id':asset['asset_id'], 'node_id':key,
                             'asset_index':index, 'asset_type':asset.get('asset_type'),
-                            'mention':key+' · asset '+str(index)})
+                            'mention':f"{node.get('display_name') or key} · {asset.get('asset_type') or node.get('asset_type') or node.get('type')} · #{index}"})
             return {'nodes':result, 'asset_matches':asset_matches[:40],
                     'asset_matches_truncated':len(asset_matches)>40, 'total_matches':len(matches),
                     'next_offset':offset+limit if offset+limit < len(matches) else None,

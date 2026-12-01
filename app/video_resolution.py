@@ -1,6 +1,8 @@
+# framebutcher: seedance-2.0-v1
 """Native output sizes for FrameButcher's video providers."""
 
 NATIVE_RESOLUTIONS = {
+    'seedance-2.0': ('480p', '720p', '1080p', '4k'),
     'omni': ('360p', '720p', '1080p', '4k'),
     'wan-3.0': ('480p', '720p', '1080p'),
     'minimax-h3': ('768p', '2k'),

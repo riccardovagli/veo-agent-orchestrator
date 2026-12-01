@@ -1,3 +1,4 @@
+# framebutcher: seedance-2.0-v1
 # framebutcher: native-video-resolution-v1
 from app.video_resolution import resolve_resolution
 from app.project_access import require_signed_project
@@ -1604,7 +1605,7 @@ async def start_omni_video_generation(
             )
 
 
-        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= 15)):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if (video_model.startswith("minimax-") or video_model == "seedance-2.0") else 3 <= duration <= 15)):
             return json.dumps(
                 {
                     "error":
@@ -1722,7 +1723,7 @@ async def start_omni_video_generation_from_references(
             }, ensure_ascii=False)
 
 
-        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= 15)):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if (video_model.startswith("minimax-") or video_model == "seedance-2.0") else 3 <= duration <= 15)):
             return json.dumps({
                 "error": "Invalid OMNI duration"
             }, ensure_ascii=False)
@@ -1991,7 +1992,7 @@ async def start_omni_video_generation_from_frames(
             )
 
 
-        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= (10 if last_frame_node_id else 15))):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if (video_model.startswith("minimax-") or video_model == "seedance-2.0") else 3 <= duration <= (10 if last_frame_node_id else 15))):
             return json.dumps(
                 {
                     "error":
@@ -2249,7 +2250,7 @@ Generate OMNI video from a first frame and reference images.
             )
 
 
-        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= (10 if last_frame_node_id else 15))):
+        if duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if (video_model.startswith("minimax-") or video_model == "seedance-2.0") else 3 <= duration <= (10 if last_frame_node_id else 15))):
             return json.dumps(
                 {
                     "error":
@@ -3348,7 +3349,7 @@ Start one NEW OMNI clip from verified chat attachments, using their asset_id and
     if last_frame_asset_id and not first_frame_asset_id:
         return json.dumps({"error":"L’ultimo frame richiede un primo frame."}, ensure_ascii=False)
     if (aspect_ratio not in ("16:9", "9:16") 
-            or (duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if video_model.startswith("minimax-") else 3 <= duration <= (10 if last_frame_asset_id else 15))))):
+            or (duration is not None and (type(duration) is not int or not (2 <= duration <= 30 if video_model == "wan-3.0" else 4 <= duration <= 30 if video_model == "magi-2" else 4 <= duration <= 15 if (video_model.startswith("minimax-") or video_model == "seedance-2.0") else 3 <= duration <= (10 if last_frame_asset_id else 15))))):
         return json.dumps({"error":"Formato o durata non validi per il modello scelto."}, ensure_ascii=False)
     payload = {"project_id":project_id, "prompt":instruction.strip(), "source":"agent",
                "aspect_ratio":aspect_ratio, "resolution":resolution, "scene_order":scene_order,

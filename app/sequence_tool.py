@@ -234,6 +234,12 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             total_duration = sum(clip['duration'] for clip in scene_clips)
         if not resolution or not aspect_ratio:
             return json.dumps({'error':'Indica risoluzione e formato del progetto.'})
+        if scene_clips is not None and video_model is not None:
+            # An explicit clip model takes precedence over the shared default.
+            scene_clips = [
+                clip if clip.get('video_model') is not None else {**clip, 'video_model': video_model}
+                for clip in scene_clips
+            ]
         if explicitly_requests_h3_lite(original_instruction) and not any(
             clip.get('video_model') == 'minimax-h3-lite' for clip in (scene_clips or [])
         ):
@@ -241,8 +247,6 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                 'error': ('Hai richiesto MiniMax H3 Lite. Imposta video_model=minimax-h3-lite '
                           'nelle scene_clips interessate e verifica che il modello sia disponibile.'),
             }, ensure_ascii=False)
-        if scene_clips is not None and video_model is not None:
-            return json.dumps({'error':'Imposta il modello dentro ogni clip della scena.'})
         if scene_clips is not None:
             if frame_asset_ids or segment_instructions or segment_durations or open_ending:
                 return json.dumps({'error':'Per la scena specifica gli input dentro ciascuna clip.'})
@@ -333,3 +337,5 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             return json.dumps({'error':'Esito avvio piano sequenza non confermato. Non ripetere.', 'uncertain':True})
 
 # framebutcher: project-speech-v2
+
+# framebutcher-audio-minimax-v1

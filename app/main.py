@@ -3419,3 +3419,8 @@ from app.speech_tool import register_speech_tool
 register_speech_tool(mcp, call_backend_agent_endpoint)
 
 # framebutcher: project-speech-v2
+
+from app.music_tool import register_music_tools
+register_music_tools(mcp, call_backend_agent_endpoint)
+
+# framebutcher-lyria-1

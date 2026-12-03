@@ -35,6 +35,7 @@ class SceneClip(TypedDict, total=False):
     last_frame_asset_id: str
     reference_asset_ids: list[str]
     join: Literal['cut', 'continuous']
+    first_frame_from_previous: bool
 
 
 class ClipPromptEdit(TypedDict):
@@ -195,7 +196,7 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             open_ending:bool=False,scene_clips:list[SceneClip] | None=None,
             total_duration:int | None=None,
             h3_lite_source_job_id:str | None=None,
-            video_model:Literal["omni", "magi-2", "wan-3.0", "seedance-2.0", "minimax-h3-max"] | None=None) -> str:
+            video_model:Literal["omni", "magi-2", "wan-3.0", "seedance-2.0", "minimax-h3-max", "minimax-h3", "minimax-h3-lite", "minimax-h3-highspeed"] | None=None) -> str:
         """Produce one final video from 1–13 scene clips, or 2–13 ordered-frame clips. Counts as one video job.
         For a continuous plan, supply ordered frame_asset_ids and segment_instructions.
         With open_ending=True add a final prompt for the last frame with a free ending.
@@ -262,13 +263,17 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                 last = clip.get('last_frame_asset_id')
                 refs = clip.get('reference_asset_ids')
                 number = index + 1
-                if last and not first and clip.get('video_model') != 'minimax-h3-max':
+                deferred = clip.get('first_frame_from_previous', False)
+                previous_last = scene_clips[index - 1].get('last_frame_asset_id') if index else None
+                if deferred and (index == 0 or clip.get('join') != 'continuous' or first or previous_last):
+                    problem = f'Clip {number}: il raccordo estratto richiede frame di confine liberi.'
+                elif last and not (first or deferred) and clip.get('video_model') != 'minimax-h3-max':
                     problem = f'Clip {number}: manca il primo frame per usare l’ultimo frame.'
-                elif first and refs and clip.get('video_model') != 'minimax-h3-lite' and clip.get('video_model') != 'minimax-h3-max':
+                elif (first or deferred) and refs and clip.get('video_model') != 'minimax-h3-lite' and clip.get('video_model') != 'minimax-h3-max':
                     problem = f'Clip {number}: scegli tra riferimenti e modalità con frame.'
-                elif not first and not refs and clip.get('video_model') not in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max') and clip.get('video_model') != 'minimax-h3-max':
+                elif not (first or deferred) and not refs and clip.get('video_model') not in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max') and clip.get('video_model') != 'minimax-h3-max':
                     problem = f'Clip {number}: mancano riferimenti o primo frame.'
-                elif clip.get('join') == 'continuous' and (
+                elif clip.get('join') == 'continuous' and not deferred and (
                     index == 0 or not first or first != scene_clips[index - 1].get('last_frame_asset_id')
                 ):
                     problem = (

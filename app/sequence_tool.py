@@ -34,7 +34,7 @@ class SceneClip(TypedDict, total=False):
     first_frame_asset_id: str
     last_frame_asset_id: str
     reference_asset_ids: list[str]
-    join: Literal['cut', 'continuous']
+    join: Literal['cut', 'continuous', 'continuous_from_previous']
     first_frame_from_previous: bool
 
 
@@ -249,6 +249,12 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                           'nelle scene_clips interessate e verifica che il modello sia disponibile.'),
             }, ensure_ascii=False)
         if scene_clips is not None:
+            # Convert the shorthand before checking frame roles or calling the backend.
+            scene_clips = [
+                {**clip, 'join': 'continuous', 'first_frame_from_previous': True}
+                if clip.get('join') == 'continuous_from_previous' else clip
+                for clip in scene_clips
+            ]
             if frame_asset_ids or segment_instructions or segment_durations or open_ending:
                 return json.dumps({'error':'Per la scena specifica gli input dentro ciascuna clip.'})
             for index, clip in enumerate(scene_clips):

@@ -2,6 +2,7 @@
 """Native output sizes for FrameButcher's video providers."""
 
 NATIVE_RESOLUTIONS = {
+    'minimax-h3-max': ('480p', '768p', '1080p'),
     'seedance-2.0': ('480p', '720p', '1080p', '4k'),
     'omni': ('360p', '720p', '1080p', '4k'),
     'wan-3.0': ('480p', '720p', '1080p'),
@@ -27,3 +28,5 @@ def resolve_resolution(model, requested=None, project_resolution='1080p'):
     if requested == '720p' and model.startswith('minimax-') and '768p' in supported:
         return '768p'
     raise ValueError(f'{model} supporta {", ".join(supported)}. Risoluzione richiesta: {requested}.')
+
+# framebutcher-fal-h3-max-2

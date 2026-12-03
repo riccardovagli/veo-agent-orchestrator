@@ -195,7 +195,7 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             open_ending:bool=False,scene_clips:list[SceneClip] | None=None,
             total_duration:int | None=None,
             h3_lite_source_job_id:str | None=None,
-            video_model:Literal["omni", "magi-2", "wan-3.0", "seedance-2.0"] | None=None) -> str:
+            video_model:Literal["omni", "magi-2", "wan-3.0", "seedance-2.0", "minimax-h3-max"] | None=None) -> str:
         """Produce one final video from 1–13 scene clips, or 2–13 ordered-frame clips. Counts as one video job.
         For a continuous plan, supply ordered frame_asset_ids and segment_instructions.
         With open_ending=True add a final prompt for the last frame with a free ending.
@@ -262,11 +262,11 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                 last = clip.get('last_frame_asset_id')
                 refs = clip.get('reference_asset_ids')
                 number = index + 1
-                if last and not first:
+                if last and not first and clip.get('video_model') != 'minimax-h3-max':
                     problem = f'Clip {number}: manca il primo frame per usare l’ultimo frame.'
-                elif first and refs and clip.get('video_model') != 'minimax-h3-lite':
+                elif first and refs and clip.get('video_model') != 'minimax-h3-lite' and clip.get('video_model') != 'minimax-h3-max':
                     problem = f'Clip {number}: scegli tra riferimenti e modalità con frame.'
-                elif not first and not refs and clip.get('video_model') not in ('magi-2', 'wan-3.0', 'seedance-2.0'):
+                elif not first and not refs and clip.get('video_model') not in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max') and clip.get('video_model') != 'minimax-h3-max':
                     problem = f'Clip {number}: mancano riferimenti o primo frame.'
                 elif clip.get('join') == 'continuous' and (
                     index == 0 or not first or first != scene_clips[index - 1].get('last_frame_asset_id')
@@ -303,11 +303,11 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                     or (segment_durations is not None and len(segment_durations)!=len(segment_instructions))):
                 return json.dumps({'error':'Piano non valido: servono da 2 a 13 clip, una per coppia più il finale libero se richiesto.'})
             durations=segment_durations if segment_durations is not None else [None]*len(segment_instructions)
-            minimum, maximum = (2, 30) if video_model == 'wan-3.0' else (4, 30) if video_model == 'magi-2' else (4, 15) if video_model == 'seedance-2.0' else (3, 10)
+            minimum, maximum = (2, 30) if video_model == 'wan-3.0' else (4, 30) if video_model == 'magi-2' else (4, 15) if video_model in ('seedance-2.0', 'minimax-h3-max') else (3, 10)
             if any(d is not None and (type(d) is not int or not minimum <= d <= maximum) for d in durations):
                 return json.dumps({'error':f'Ogni clip deve durare {minimum}–{maximum} secondi.'})
             payload={'project_id':project_id,'request_id':request_id,'original_instruction':original_instruction,
-                     'frame_asset_ids':frame_asset_ids,'segments':[{'instruction':s,'duration':d, **({'video_model':video_model} if video_model in ('magi-2', 'wan-3.0', 'seedance-2.0') else {})}
+                     'frame_asset_ids':frame_asset_ids,'segments':[{'instruction':s,'duration':d, **({'video_model':video_model} if video_model in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max') else {})}
                          for s,d in zip(segment_instructions,durations)],
                      'resolution':resolution,'aspect_ratio':aspect_ratio}
             if open_ending:
@@ -339,3 +339,5 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
 # framebutcher: project-speech-v2
 
 # framebutcher-audio-minimax-v1
+
+# framebutcher-fal-h3-max-2

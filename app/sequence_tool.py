@@ -58,6 +58,20 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             return {'error':'Esito della richiesta non confermato.', 'uncertain':True}
 
     @mcp.tool()
+    async def validate_video_plan(project_id: str, user_id: str, project_context_token: str,
+                                  plan: dict) -> str:
+        """Check the exact proposed video plan without starting generation.
+        Pass backend plan fields: original_instruction, resolution, aspect_ratio,
+        segments (each with instruction, duration, video_model and media fields).
+        For scenes include scene=true and total_duration. For ordered-frame plans
+        include frame_asset_ids and open_ending when applicable. Return compatible
+        whole-plan alternatives when the requested combination fails.
+        """
+        scoped_plan = {key: value for key, value in plan.items() if key != 'project_id'}
+        return json.dumps(sequence_call('/agent/validate-sequence-plan', project_id, user_id,
+                                        project_context_token, scoped_plan), ensure_ascii=False)
+
+    @mcp.tool()
     async def inspect_omni_sequence(project_id:str,user_id:str,project_context_token:str,
                                     job_id:str | None=None, capabilities_only:bool=False,
                                     recover_replicate_clip_number:int | None=None) -> str:

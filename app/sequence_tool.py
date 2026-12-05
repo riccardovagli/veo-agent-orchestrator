@@ -287,7 +287,7 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                 previous_last = scene_clips[index - 1].get('last_frame_asset_id') if index else None
                 if deferred and (index == 0 or clip.get('join') != 'continuous' or first or previous_last):
                     problem = f'Clip {number}: il raccordo estratto richiede frame di confine liberi.'
-                elif last and not (first or deferred) and clip.get('video_model') != 'minimax-h3-max':
+                elif last and not (first or deferred) and clip.get('video_model') not in ('minimax-h3-max', 'minimax-h3-max-turbo-flora'):
                     problem = f'Clip {number}: manca il primo frame per usare l’ultimo frame.'
                 elif not (first or deferred) and not refs and clip.get('video_model') not in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max', 'minimax-h3-max-turbo-flora') and clip.get('video_model') != 'minimax-h3-max':
                     problem = f'Clip {number}: mancano riferimenti o primo frame.'

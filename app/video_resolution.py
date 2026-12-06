@@ -2,6 +2,7 @@
 """Native output sizes for FrameButcher's video providers."""
 
 NATIVE_RESOLUTIONS = {
+    'minimax-h3-max-turbo-flora': ('480p', '768p', '1080p'),
     'minimax-h3-max': ('480p', '768p', '1080p'),
     'seedance-2.0': ('480p', '720p', '1080p', '4k'),
     'omni': ('360p', '720p', '1080p', '4k'),

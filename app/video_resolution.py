@@ -16,7 +16,18 @@ HEIGHT = {'360p': 360, '480p': 480, '720p': 720, '768p': 768,
           '1080p': 1080, '2k': 1440, '4k': 2160}
 
 
+from app.flora_catalog import MODELS as FLORA_MODELS, options as flora_options
+FLORA_NATIVE = {key: tuple(value.lower() for value in flora_options(key,'resolution')) for key in FLORA_MODELS}
+NATIVE_RESOLUTIONS.update(FLORA_NATIVE)
+
+
 def resolve_resolution(model, requested=None, project_resolution='1080p'):
+    if model in FLORA_NATIVE and str(requested).lower() == '720p' and '768p' in FLORA_NATIVE[model]:
+        return '768p'
+    if model in FLORA_NATIVE and not FLORA_NATIVE[model]:
+        if (requested or 'auto').lower() != 'auto':
+            raise ValueError(f'{model}: FLORA decide la risoluzione. Seleziona auto.')
+        return (project_resolution or '1080p').lower()
     supported = NATIVE_RESOLUTIONS.get(model)
     if not supported:
         raise ValueError(f'Modello video sconosciuto: {model}.')
@@ -31,3 +42,5 @@ def resolve_resolution(model, requested=None, project_resolution='1080p'):
     raise ValueError(f'{model} supporta {", ".join(supported)}. Risoluzione richiesta: {requested}.')
 
 # framebutcher-fal-h3-max-2
+
+# framebutcher: flora-minimax-catalog-v1

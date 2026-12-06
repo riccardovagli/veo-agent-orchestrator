@@ -1,0 +1,3744 @@
+{
+  "models": [
+    {
+      "model_id": "t2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "text-to-video"
+      ],
+      "estimated_credits": 533,
+      "estimated_cost_usd": 0.48,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "16:9",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "t2v-minimax-h3-gateway",
+      "name": "MiniMax H3",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "text-to-video"
+      ],
+      "estimated_credits": 946,
+      "estimated_cost_usd": 0.8515,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "2K",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            },
+            {
+              "label": "4K",
+              "value": "4K"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "16:9",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "adaptive",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "fast",
+              "value": "fast"
+            },
+            {
+              "label": "balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "t2v-minimax-h3-max-turbo-gateway",
+      "name": "MiniMax H3 Max Turbo",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "text-to-video"
+      ],
+      "estimated_credits": 233,
+      "estimated_cost_usd": 0.21,
+      "estimated_seconds": 20,
+      "params": [
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "16:9",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "t2v-hailuo-minimax",
+      "name": "Minimax Hailuo",
+      "type": "video",
+      "provider": "fal",
+      "capabilities": [
+        "text-to-video"
+      ],
+      "estimated_credits": 253,
+      "estimated_cost_usd": 0.228,
+      "estimated_seconds": 210,
+      "params": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "16:9",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Landscape (16:9)",
+              "value": "16:9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "t2v-hailuo-02-minimax",
+      "name": "Minimax Hailuo 02 Pro",
+      "type": "video",
+      "provider": "fal",
+      "capabilities": [
+        "text-to-video"
+      ],
+      "estimated_credits": 533,
+      "estimated_cost_usd": 0.48,
+      "estimated_seconds": 420,
+      "params": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "16:9",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Landscape (16:9)",
+              "value": "16:9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "t2v-hailuo-pro-2-3",
+      "name": "Minimax Hailuo 2.3 Pro",
+      "type": "video",
+      "provider": "fal",
+      "capabilities": [
+        "text-to-video"
+      ],
+      "estimated_credits": 640,
+      "estimated_cost_usd": 0.57612,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "16:9",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Landscape (16:9)",
+              "value": "16:9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model_id": "i2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "image-to-video"
+      ],
+      "estimated_credits": 533,
+      "estimated_cost_usd": 0.48,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "image_url",
+          "type": "string",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "i2v-minimax-h3-gateway",
+      "name": "MiniMax H3",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "image-to-video"
+      ],
+      "estimated_credits": 946,
+      "estimated_cost_usd": 0.8515,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "image_url",
+          "type": "string",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "2K",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            },
+            {
+              "label": "4K",
+              "value": "4K"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "fast",
+              "value": "fast"
+            },
+            {
+              "label": "balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "i2v-minimax-h3-max-turbo-gateway",
+      "name": "MiniMax H3 Max Turbo",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "image-to-video"
+      ],
+      "estimated_credits": 233,
+      "estimated_cost_usd": 0.21,
+      "estimated_seconds": 20,
+      "params": [
+        {
+          "name": "image_url",
+          "type": "string",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "i2v-hailuo-minimax",
+      "name": "Minimax Hailuo",
+      "type": "video",
+      "provider": "fal",
+      "capabilities": [
+        "image-to-video"
+      ],
+      "estimated_credits": 253,
+      "estimated_cost_usd": 0.228,
+      "estimated_seconds": 240,
+      "params": [
+        {
+          "name": "image_url",
+          "type": "string",
+          "required": false,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "model_id": "i2v-hailuo-02-minimax",
+      "name": "Minimax Hailuo 02 Pro",
+      "type": "video",
+      "provider": "fal",
+      "capabilities": [
+        "image-to-video"
+      ],
+      "estimated_credits": 533,
+      "estimated_cost_usd": 0.48,
+      "estimated_seconds": 420,
+      "params": [
+        {
+          "name": "image_url",
+          "type": "string",
+          "required": false,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "model_id": "i2v-hailuo-pro-2-3",
+      "name": "Minimax Hailuo 2.3 Pro",
+      "type": "video",
+      "provider": "fal",
+      "capabilities": [
+        "image-to-video"
+      ],
+      "estimated_credits": 640,
+      "estimated_cost_usd": 0.57612,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "image_url",
+          "type": "string",
+          "required": false,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "model_id": "v2v-minimax-h3-gateway",
+      "name": "MiniMax H3",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "video-to-video"
+      ],
+      "estimated_credits": 3784,
+      "estimated_cost_usd": 3.406,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "2K",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            },
+            {
+              "label": "4K",
+              "value": "4K"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "adaptive",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "fast",
+              "value": "fast"
+            },
+            {
+              "label": "balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "v2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "video-to-video"
+      ],
+      "estimated_credits": 1400,
+      "estimated_cost_usd": 1.26,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "v2v-minimax-h3-max-extend-gateway",
+      "name": "MiniMax H3 Max Extend",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "video-to-video"
+      ],
+      "estimated_credits": 467,
+      "estimated_cost_usd": 0.42,
+      "estimated_seconds": 60,
+      "params": [
+        {
+          "name": "video_url",
+          "type": "string",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Added seconds",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "auto",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "auto"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "output",
+          "type": "string",
+          "required": false,
+          "default": "extended",
+          "label": "Output",
+          "options": [
+            {
+              "label": "Source + extension",
+              "value": "extended"
+            },
+            {
+              "label": "Extension only",
+              "value": "continuation"
+            }
+          ]
+        },
+        {
+          "name": "enable_prompt_expansion",
+          "type": "bool",
+          "required": false,
+          "default": true,
+          "label": "Prompt expansion"
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 2147483600,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "r2v-minimax-h3-gateway",
+      "name": "MiniMax H3",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "frames-to-video"
+      ],
+      "estimated_credits": 3784,
+      "estimated_cost_usd": 3.406,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "2K",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            },
+            {
+              "label": "4K",
+              "value": "4K"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "adaptive",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "fast",
+              "value": "fast"
+            },
+            {
+              "label": "balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "r2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "frames-to-video"
+      ],
+      "estimated_credits": 1400,
+      "estimated_cost_usd": 1.26,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "f2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "first-last-frame-to-video"
+      ],
+      "estimated_credits": 1400,
+      "estimated_cost_usd": 1.26,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "middle_frame_position",
+          "type": "float",
+          "required": false,
+          "default": 0.5,
+          "min": 0.05,
+          "max": 0.95,
+          "label": "Middle Frame Position",
+          "description": "Where the middle frame lands, as a share of the clip. 0.5 is halfway."
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "f2v-minimax-h3-gateway",
+      "name": "MiniMax H3",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "first-last-frame-to-video"
+      ],
+      "estimated_credits": 946,
+      "estimated_cost_usd": 0.8515,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "2K",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            },
+            {
+              "label": "4K",
+              "value": "4K"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "fast",
+              "value": "fast"
+            },
+            {
+              "label": "balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "f2v-minimax-h3-max-turbo-gateway",
+      "name": "MiniMax H3 Max Turbo",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "first-last-frame-to-video"
+      ],
+      "estimated_credits": 233,
+      "estimated_cost_usd": 0.21,
+      "estimated_seconds": 20,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "f2v-hailuo-02-minimax",
+      "name": "Minimax Hailuo 02 Pro",
+      "type": "video",
+      "provider": "fal",
+      "capabilities": [
+        "first-last-frame-to-video"
+      ],
+      "estimated_credits": 533,
+      "estimated_cost_usd": 0.48,
+      "estimated_seconds": 420,
+      "params": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "auto",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "auto"
+            },
+            {
+              "label": "Landscape (16:9)",
+              "value": "16:9"
+            },
+            {
+              "label": "Landscape (4:3)",
+              "value": "4:3"
+            },
+            {
+              "label": "Wide Landscape (21:9)",
+              "value": "21:9"
+            },
+            {
+              "label": "Portrait (9:16)",
+              "value": "9:16"
+            },
+            {
+              "label": "Portrait (3:4)",
+              "value": "3:4"
+            },
+            {
+              "label": "Square (1:1)",
+              "value": "1:1"
+            }
+          ]
+        },
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        }
+      ]
+    },
+    {
+      "model_id": "m2v-minimax-h3-gateway",
+      "name": "MiniMax H3",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "mixed-to-video"
+      ],
+      "estimated_credits": 3784,
+      "estimated_cost_usd": 3.406,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "2K",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            },
+            {
+              "label": "4K",
+              "value": "4K"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "adaptive",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "fast",
+              "value": "fast"
+            },
+            {
+              "label": "balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "m2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "mixed-to-video"
+      ],
+      "estimated_credits": 1400,
+      "estimated_cost_usd": 1.26,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "isv2v-minimax-h3-max-recast-gateway",
+      "name": "MiniMax H3 Max Recast",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "mixed-to-video"
+      ],
+      "estimated_credits": 3500,
+      "estimated_cost_usd": 3.15,
+      "estimated_seconds": 180,
+      "params": [
+        {
+          "name": "video_url",
+          "type": "string",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": true,
+          "default": []
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 2147483600,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "av2v-minimax-h3-gateway",
+      "name": "MiniMax H3",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "audio-video-to-video"
+      ],
+      "estimated_credits": 3784,
+      "estimated_cost_usd": 3.406,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "2K",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            },
+            {
+              "label": "4K",
+              "value": "4K"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "adaptive",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "fast",
+              "value": "fast"
+            },
+            {
+              "label": "balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "av2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "audio-video-to-video"
+      ],
+      "estimated_credits": 1400,
+      "estimated_cost_usd": 1.26,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "ai2v-minimax-h3-gateway",
+      "name": "MiniMax H3",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "audio-image-to-video"
+      ],
+      "estimated_credits": 3784,
+      "estimated_cost_usd": 3.406,
+      "estimated_seconds": 300,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "2K",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "2K",
+              "value": "2K"
+            },
+            {
+              "label": "4K",
+              "value": "4K"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "adaptive",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "fast",
+              "value": "fast"
+            },
+            {
+              "label": "balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "ai2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "audio-image-to-video"
+      ],
+      "estimated_credits": 1400,
+      "estimated_cost_usd": 1.26,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "image_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "video_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "audio_urls",
+          "type": "string[]",
+          "required": false,
+          "default": []
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "1",
+              "value": "1"
+            },
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "adaptive",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "model_id": "a2v-minimax-h3-max-gateway",
+      "name": "MiniMax H3 Max",
+      "type": "video",
+      "provider": "generation_gateway",
+      "capabilities": [
+        "audio-to-video"
+      ],
+      "estimated_credits": 533,
+      "estimated_cost_usd": 0.48,
+      "estimated_seconds": 30,
+      "params": [
+        {
+          "name": "audio_url",
+          "type": "string",
+          "required": true,
+          "default": ""
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "default": "5",
+          "label": "Duration",
+          "options": [
+            {
+              "label": "2",
+              "value": "2"
+            },
+            {
+              "label": "3",
+              "value": "3"
+            },
+            {
+              "label": "4",
+              "value": "4"
+            },
+            {
+              "label": "5",
+              "value": "5"
+            },
+            {
+              "label": "6",
+              "value": "6"
+            },
+            {
+              "label": "7",
+              "value": "7"
+            },
+            {
+              "label": "8",
+              "value": "8"
+            },
+            {
+              "label": "9",
+              "value": "9"
+            },
+            {
+              "label": "10",
+              "value": "10"
+            },
+            {
+              "label": "11",
+              "value": "11"
+            },
+            {
+              "label": "12",
+              "value": "12"
+            },
+            {
+              "label": "13",
+              "value": "13"
+            },
+            {
+              "label": "14",
+              "value": "14"
+            },
+            {
+              "label": "15",
+              "value": "15"
+            }
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "default": "768P",
+          "label": "Resolution",
+          "options": [
+            {
+              "label": "480P",
+              "value": "480P"
+            },
+            {
+              "label": "768P",
+              "value": "768P"
+            },
+            {
+              "label": "1080P",
+              "value": "1080P"
+            }
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "default": "16:9",
+          "label": "Aspect Ratio",
+          "options": [
+            {
+              "label": "Auto",
+              "value": "adaptive"
+            },
+            {
+              "label": "21:9",
+              "value": "21:9"
+            },
+            {
+              "label": "16:9",
+              "value": "16:9"
+            },
+            {
+              "label": "4:3",
+              "value": "4:3"
+            },
+            {
+              "label": "1:1",
+              "value": "1:1"
+            },
+            {
+              "label": "3:4",
+              "value": "3:4"
+            },
+            {
+              "label": "9:16",
+              "value": "9:16"
+            }
+          ]
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "string",
+          "required": false,
+          "default": "balanced",
+          "label": "Prompt Expansion Mode",
+          "options": [
+            {
+              "label": "Disabled",
+              "value": "disabled"
+            },
+            {
+              "label": "Balanced",
+              "value": "balanced"
+            },
+            {
+              "label": "Quality",
+              "value": "quality"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "seed",
+          "required": false,
+          "default": null,
+          "min": 0,
+          "max": 1000000000,
+          "label": "Seed"
+        }
+      ]
+    }
+  ]
+}

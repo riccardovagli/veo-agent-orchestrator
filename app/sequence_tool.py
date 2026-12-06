@@ -1,5 +1,6 @@
 # framebutcher: seedance-2.0-v1
 # framebutcher: native-video-resolution-v1
+from app.flora_catalog import MODELS as FLORA_MODELS, duration_limits as flora_limits
 from app.video_resolution import resolve_resolution
 """One complete sequence plan per submission; no generation or waiting in MCP."""
 import json
@@ -26,6 +27,9 @@ def explicitly_requests_h3_lite(instruction):
 
 
 class SceneClip(TypedDict, total=False):
+    reference_video_job_ids: list[str]
+    middle_frame_asset_id: str
+    flora_options: dict[str, str | int | float | bool]
     reference_audio_ids: list[str]
     render_resolution: str
     video_model: str
@@ -210,7 +214,7 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
             open_ending:bool=False,scene_clips:list[SceneClip] | None=None,
             total_duration:int | None=None,
             h3_lite_source_job_id:str | None=None,
-            video_model:Literal["omni", "magi-2", "wan-3.0", "seedance-2.0", "minimax-h3-max-turbo-flora", "minimax-h3-max", "minimax-h3", "minimax-h3-lite", "minimax-h3-highspeed"] | None=None) -> str:
+            video_model:Literal["omni", "magi-2", "wan-3.0", "seedance-2.0", "minimax-h3-max-turbo-flora", "minimax-h3-max", "minimax-h3", "minimax-h3-lite", "minimax-h3-highspeed", 't2v-minimax-h3-max-gateway', 't2v-minimax-h3-gateway', 't2v-minimax-h3-max-turbo-gateway', 't2v-hailuo-minimax', 't2v-hailuo-02-minimax', 't2v-hailuo-pro-2-3', 'i2v-minimax-h3-max-gateway', 'i2v-minimax-h3-gateway', 'i2v-minimax-h3-max-turbo-gateway', 'i2v-hailuo-minimax', 'i2v-hailuo-02-minimax', 'i2v-hailuo-pro-2-3', 'v2v-minimax-h3-gateway', 'v2v-minimax-h3-max-gateway', 'v2v-minimax-h3-max-extend-gateway', 'r2v-minimax-h3-gateway', 'r2v-minimax-h3-max-gateway', 'f2v-minimax-h3-max-gateway', 'f2v-minimax-h3-gateway', 'f2v-minimax-h3-max-turbo-gateway', 'f2v-hailuo-02-minimax', 'm2v-minimax-h3-gateway', 'm2v-minimax-h3-max-gateway', 'isv2v-minimax-h3-max-recast-gateway', 'av2v-minimax-h3-gateway', 'av2v-minimax-h3-max-gateway', 'ai2v-minimax-h3-gateway', 'ai2v-minimax-h3-max-gateway', 'a2v-minimax-h3-max-gateway'] | None=None) -> str:
         """Produce one final video from 1–13 scene clips, or 2–13 ordered-frame clips. Counts as one video job.
         For a continuous plan, supply ordered frame_asset_ids and segment_instructions.
         With open_ending=True add a final prompt for the last frame with a free ending.
@@ -287,9 +291,9 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                 previous_last = scene_clips[index - 1].get('last_frame_asset_id') if index else None
                 if deferred and (index == 0 or clip.get('join') != 'continuous' or first or previous_last):
                     problem = f'Clip {number}: il raccordo estratto richiede frame di confine liberi.'
-                elif last and not (first or deferred) and clip.get('video_model') not in ('minimax-h3-max', 'minimax-h3-max-turbo-flora'):
+                elif last and not (first or deferred) and clip.get('video_model') not in ('minimax-h3-max', *FLORA_MODELS):
                     problem = f'Clip {number}: manca il primo frame per usare l’ultimo frame.'
-                elif not (first or deferred) and not refs and clip.get('video_model') not in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max', 'minimax-h3-max-turbo-flora') and clip.get('video_model') != 'minimax-h3-max':
+                elif not (first or deferred) and not refs and clip.get('video_model') not in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max', *FLORA_MODELS) and clip.get('video_model') != 'minimax-h3-max':
                     problem = f'Clip {number}: mancano riferimenti o primo frame.'
                 elif clip.get('join') == 'continuous' and not deferred and (
                     index == 0 or not first or first != scene_clips[index - 1].get('last_frame_asset_id')
@@ -326,11 +330,11 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
                     or (segment_durations is not None and len(segment_durations)!=len(segment_instructions))):
                 return json.dumps({'error':'Piano non valido: servono da 2 a 13 clip, una per coppia più il finale libero se richiesto.'})
             durations=segment_durations if segment_durations is not None else [None]*len(segment_instructions)
-            minimum, maximum = (5, 15) if video_model == 'minimax-h3-max-turbo-flora' else (2, 30) if video_model == 'wan-3.0' else (4, 30) if video_model == 'magi-2' else (4, 15) if video_model in ('seedance-2.0', 'minimax-h3-max', 'minimax-h3-max-turbo-flora') else (3, 10)
+            minimum, maximum = flora_limits(video_model) if video_model in FLORA_MODELS else (2, 30) if video_model == 'wan-3.0' else (4, 30) if video_model == 'magi-2' else (4, 15) if video_model in ('seedance-2.0', 'minimax-h3-max', *FLORA_MODELS) else (3, 10)
             if any(d is not None and (type(d) is not int or not minimum <= d <= maximum) for d in durations):
                 return json.dumps({'error':f'Ogni clip deve durare {minimum}–{maximum} secondi.'})
             payload={'project_id':project_id,'request_id':request_id,'original_instruction':original_instruction,
-                     'frame_asset_ids':frame_asset_ids,'segments':[{'instruction':s,'duration':d, **({'video_model':video_model} if video_model in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max', 'minimax-h3-max-turbo-flora') else {})}
+                     'frame_asset_ids':frame_asset_ids,'segments':[{'instruction':s,'duration':d, **({'video_model':video_model} if video_model in ('magi-2', 'wan-3.0', 'seedance-2.0', 'minimax-h3-max', *FLORA_MODELS) else {})}
                          for s,d in zip(segment_instructions,durations)],
                      'resolution':resolution,'aspect_ratio':aspect_ratio}
             if open_ending:
@@ -364,3 +368,5 @@ def register_sequence_tool(mcp,validate_graph_request,call_backend_agent_endpoin
 # framebutcher-audio-minimax-v1
 
 # framebutcher-fal-h3-max-2
+
+# framebutcher: flora-minimax-catalog-v1
